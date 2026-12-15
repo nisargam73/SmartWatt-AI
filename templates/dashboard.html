@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SmartWatt AI{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">OVERVIEW</p><h1>Energy dashboard</h1><p>Summary of your recent household predictions.</p></div>
+<div class="grid three">
+  <div class="metric"><span>Total predictions</span><strong>{{ total }}</strong><small>Saved in this browser app database</small></div>
+  <div class="metric"><span>Latest daily estimate</span><strong>{% if latest %}{{ "%.2f"|format(latest[1]) }}{% else %}—{% endif %} <em>kWh</em></strong><small>Most recent prediction</small></div>
+  <div class="metric"><span>Latest monthly estimate</span><strong>{% if latest %}{{ "%.2f"|format(latest[2]) }}{% else %}—{% endif %} <em>kWh</em></strong><small>Daily estimate × 30</small></div>
+</div>
+<section class="card section-card">
+  <div class="section-title"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Prediction history</h2></div><a class="text-link" href="{{ url_for('history') }}">View all →</a></div>
+  {% if rows %}
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Daily kWh</th><th>Monthly kWh</th><th>Estimated bill</th></tr></thead><tbody>
+  {% for row in rows %}<tr><td>{{ row[0] }}</td><td>{{ "%.2f"|format(row[1]) }}</td><td>{{ "%.2f"|format(row[2]) }}</td><td>₹{{ "%.2f"|format(row[3]) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No predictions yet. Start by entering household details.</p><a class="button" href="{{ url_for('predict') }}">Make a prediction</a>{% endif %}
+</section>
+{% endblock %}

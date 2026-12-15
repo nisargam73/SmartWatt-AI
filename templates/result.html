@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}SmartWatt AI Results{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <p class="eyebrow">AI ENERGY ANALYSIS</p>
+    <h1>Consumption Analysis</h1>
+    <p>Your household electricity prediction report.</p>
+</div>
+
+<!-- CONSUMPTION SUMMARY -->
+
+<div class="grid three">
+
+    <div class="result-card">
+        <span>Daily Consumption</span>
+        <strong>{{ daily }} kWh</strong>
+    </div>
+
+    <div class="result-card">
+        <span>Monthly Consumption</span>
+        <strong>{{ monthly }} kWh</strong>
+    </div>
+
+    <div class="result-card">
+        <span>Estimated Electricity Bill</span>
+        <strong>₹{{ bill }}</strong>
+    </div>
+
+</div>
+
+
+<!-- FUZZY LOGIC CLASSIFICATION -->
+
+<div class="card section-card">
+
+    <p class="eyebrow">SOFT COMPUTING MODULE</p>
+
+    <h2>Fuzzy Logic Classification</h2>
+
+    <h3 class="fuzzy-status">
+        {{ classification }} Consumption
+    </h3>
+
+    <p>Membership values:</p>
+
+    {% for level, value in fuzzy_levels.items() %}
+
+    <div class="fuzzy-row">
+
+        <div class="fuzzy-label">
+            <span>{{ level }}</span>
+            <strong>{{ "%.2f"|format(value) }}</strong>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 style="width: {{ value * 100 }}%">
+            </div>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- APPLIANCE ANALYSIS -->
+
+<div class="card section-card">
+
+    <p class="eyebrow">ENERGY BREAKDOWN</p>
+
+    <h2>Appliance-wise Consumption</h2>
+
+    <canvas id="applianceChart"></canvas>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Appliance</th>
+                    <th>Estimated Daily Units</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for name, units in appliances.items() %}
+
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ "%.2f"|format(units) }} kWh</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- 30 DAY FORECAST -->
+
+<div class="card section-card">
+
+    <p class="eyebrow">PREDICTIVE ANALYTICS</p>
+
+    <h2>30-Day Electricity Forecast</h2>
+
+    <p>Projected daily electricity consumption.</p>
+
+    <canvas id="forecastChart"></canvas>
+
+    <div class="notice">
+        This is a baseline projection using the predicted daily
+        consumption. It does not represent a separately trained
+        time-series forecast.
+    </div>
+
+</div>
+
+
+<!-- SMART ENERGY ALERT -->
+
+<div class="card section-card">
+
+    <p class="eyebrow">SMART ENERGY ALERT</p>
+
+    <h2>{{ alert }}</h2>
+
+</div>
+
+
+<!-- INTELLIGENT RECOMMENDATIONS -->
+
+<div class="card section-card">
+
+    <p class="eyebrow">AI-BASED SUGGESTIONS</p>
+
+    <h2>Smart Energy Recommendations</h2>
+
+    <ul class="tips">
+
+        {% for recommendation in recommendations %}
+
+        <li>{{ recommendation }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="card section-card">
+
+    <h2>What's Next?</h2>
+
+    <a href="{{ url_for('predict') }}" class="button">
+        New Prediction
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="button secondary">
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('history') }}" class="button secondary">
+        Prediction History
+    </a>
+
+</div>
+
+
+<!-- CHARTS -->
+
+<script>
+
+// Appliance Consumption Chart
+
+const applianceNames = {{ appliances.keys() | list | tojson }};
+
+const applianceValues = {{ appliances.values() | list | tojson }};
+
+new Chart(document.getElementById('applianceChart'), {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: applianceNames,
+
+        datasets: [{
+
+            label: 'Daily Consumption (kWh)',
+
+            data: applianceValues,
+
+            borderWidth: 2
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                position: 'bottom'
+            }
+
+        }
+
+    }
+
+});
+
+
+// 30-Day Forecast Chart
+
+const forecastLabels = {{ forecast | map(attribute='day') | list | tojson }};
+
+const forecastValues = {{ forecast | map(attribute='consumption') | list | tojson }};
+
+new Chart(document.getElementById('forecastChart'), {
+
+    type: 'line',
+
+    data: {
+
+        labels: forecastLabels.map(day => 'Day ' + day),
+
+        datasets: [{
+
+            label: 'Predicted Consumption (kWh)',
+
+            data: forecastValues,
+
+            borderWidth: 3,
+
+            tension: 0.3,
+
+            fill: false
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                position: 'bottom'
+            }
+
+        },
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Electricity (kWh)'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

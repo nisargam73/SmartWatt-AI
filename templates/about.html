@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}About | SmartWatt AI{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PROJECT INFORMATION</p><h1>About SmartWatt AI</h1><p>Soft Computing project based on Artificial Neural Networks.</p></div>
+<div class="card section-card">
+<h2>Objective</h2><p>To estimate household electricity consumption from appliance counts and usage patterns using a supervised ANN regression model.</p>
+<h2>ANN model</h2><p>The application uses a Multi-Layer Perceptron with two hidden layers (64 and 32 neurons), ReLU activation and Adam optimization. The model learns relationships between household features and daily energy consumption.</p>
+<h2>Workflow</h2><ol><li>Prepare household feature data and target daily kWh.</li><li>Normalize input features using StandardScaler.</li><li>Train the ANN using backpropagation.</li><li>Use the trained model to predict consumption for new inputs.</li><li>Save results and display them in the dashboard.</li></ol>
+<div class="notice"><strong>Academic note:</strong> The included training data is synthetic demonstration data. Replace it with real, documented household readings before claiming real-world accuracy.</div>
+</div>
+{% endblock %}

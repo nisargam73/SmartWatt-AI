@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+
+{% block title %}SmartWatt AI | Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            SMART ENERGY · ARTIFICIAL INTELLIGENCE
+        </p>
+
+        <h1>
+            Understand your energy.<br>
+            <span>Predict what comes next.</span>
+        </h1>
+
+        <p class="lead">
+            Estimate household electricity consumption
+            with an Artificial Neural Network and explore
+            your usage history.
+        </p>
+
+        <a class="button" href="{{ url_for('predict') }}">
+            Start prediction →
+        </a>
+
+    </div>
+
+
+    <!-- AI CARD -->
+
+    <div class="hero-card">
+
+        <div class="bolt">⚡</div>
+
+        <p>ANN POWERED</p>
+
+        <h2>
+            Smarter<br>
+            energy insights
+        </h2>
+
+        <small>
+            Household consumption forecasting
+        </small>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE CARDS -->
+
+<section class="grid three">
+
+    <article class="card">
+
+        <div class="icon">🧠</div>
+
+        <h3>ANN Prediction</h3>
+
+        <p>
+            A trained neural network estimates daily
+            electricity consumption from household inputs.
+        </p>
+
+    </article>
+
+
+    <article class="card">
+
+        <div class="icon">📊</div>
+
+        <h3>Usage Dashboard</h3>
+
+        <p>
+            Review recent predictions and estimated
+            monthly electricity usage.
+        </p>
+
+    </article>
+
+
+    <article class="card">
+
+        <div class="icon">🌱</div>
+
+        <h3>Energy Awareness</h3>
+
+        <p>
+            Understand which appliance habits can
+            affect household electricity demand.
+        </p>
+
+    </article>
+
+</section>
+
+{% endblock %}

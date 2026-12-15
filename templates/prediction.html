@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Prediction | SmartWatt AI{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ANN CONSUMPTION FORECAST</p><h1>Household details</h1><p>Enter appliance counts and approximate daily usage hours.</p></div>
+<form class="card form-card" method="post">
+  <h2>Household information</h2>
+  <div class="form-grid">
+    <label>Family members<input type="number" name="family_members" min="0" value="4" required></label>
+    <label>Number of fans<input type="number" name="fans" min="0" value="3" required></label>
+    <label>Number of lights<input type="number" name="lights" min="0" value="6" required></label>
+    <label>Number of AC units<input type="number" name="ac_units" min="0" value="1" required></label>
+    <label>Refrigerators<input type="number" name="refrigerators" min="0" value="1" required></label>
+    <label>TV units<input type="number" name="tv_units" min="0" value="1" required></label>
+    <label>Washing machines<input type="number" name="washing_machines" min="0" value="1" required></label>
+  </div>
+  <h2 class="form-subhead">Average daily usage</h2>
+  <div class="form-grid">
+    <label>Fan usage (hours)<input type="number" step="0.1" name="fan_hours" min="0" max="24" value="8" required></label>
+    <label>Light usage (hours)<input type="number" step="0.1" name="light_hours" min="0" max="24" value="5" required></label>
+    <label>AC usage (hours)<input type="number" step="0.1" name="ac_hours" min="0" max="24" value="5" required></label>
+    <label>TV usage (hours)<input type="number" step="0.1" name="tv_hours" min="0" max="24" value="3" required></label>
+    <label>Washing machine usage (hours)<input type="number" step="0.1" name="washing_hours" min="0" max="24" value="0.5" required></label>
+  </div>
+  <button class="button" type="submit">Predict consumption →</button>
+  <p class="hint">Prediction quality depends on the dataset used to train the ANN.</p>
+</form>
+{% endblock %}
